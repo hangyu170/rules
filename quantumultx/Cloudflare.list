@@ -22,7 +22,7 @@ HOST-SUFFIX,cloudflarebrowser.com,Cloudflare
 HOST-SUFFIX,cloudflarechallenge.com,Cloudflare
 HOST-SUFFIX,cloudflareclient.com,Cloudflare
 HOST-SUFFIX,cloudflarecp.com,Cloudflare
-HOST-SUFFIX,cloudflareinsights.com @telemetry,Cloudflare
+HOST-SUFFIX,cloudflareinsights.com,Cloudflare
 HOST-SUFFIX,cloudflareok.com,Cloudflare
 HOST-SUFFIX,cloudflarepartners.com,Cloudflare
 HOST-SUFFIX,cloudflareportal.com,Cloudflare
