@@ -1,0 +1,13 @@
+DOMAIN-SUFFIX,push.apple.com,Proxy
+DOMAIN,identity.apple.com,Proxy
+# 官方 APNs 专用 IPv4 网段（兜底非域名请求）
+IP-CIDR,17.249.0.0/16,Proxy,no-resolve
+IP-CIDR,17.252.0.0/16,Proxy,no-resolve
+IP-CIDR,17.57.144.0/22,Proxy,no-resolve
+IP-CIDR,17.188.128.0/18,Proxy,no-resolve
+IP-CIDR,17.188.20.0/23,Proxy,no-resolve
+# 官方 APNs 专用 IPv6 网段
+IP-CIDR6,2620:149:a44::/48,Proxy,no-resolve
+IP-CIDR6,2403:300:a42::/48,Proxy,no-resolve
+IP-CIDR6,2403:300:a51::/48,Proxy,no-resolve
+IP-CIDR6,2a01:b740:a42::/48,Proxy,no-resolve
