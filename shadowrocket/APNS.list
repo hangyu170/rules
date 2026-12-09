@@ -1,4 +1,6 @@
 DOMAIN-SUFFIX,push.apple.com,Proxy
+DOMAIN-SUFFIX,push-apple.com.akadns.net,Proxy
+DOMAIN-SUFFIX,courier-push-apple.com.akadns.net,Proxy
 DOMAIN,identity.apple.com,Proxy
 # 官方 APNs 专用 IPv4 网段（兜底非域名请求）
 IP-CIDR,17.249.0.0/16,Proxy,no-resolve
