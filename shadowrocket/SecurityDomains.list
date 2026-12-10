@@ -1,8 +1,3 @@
-# ======= 通用人机验证与身份鉴权规则 =======
-# Cloudflare Turnstile 5秒盾
-DOMAIN-SUFFIX, challenges.cloudflare.com
-DOMAIN-SUFFIX, cfl.re
-
 # hCaptcha 人机验证
 DOMAIN-SUFFIX, hcaptcha.com
 
