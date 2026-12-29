@@ -1,0 +1,65 @@
+name: Sync GeoIP to Quantumult X
+
+on:
+  schedule:
+    # 每天北京时间 10:00 (UTC 02:00) 自动运行；上游 Loyalsoldier/geoip 每周四 UTC 00:00 构建发布
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: '试运行模式（仅打印转换统计，不写入和提交）'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-geoip-quantumultx-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Fetch and convert upstream geoip rules
+        env:
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          ARGS=()
+          if [ "$INPUT_DRY_RUN" = "true" ]; then
+            ARGS+=(--dry-run)
+          fi
+          python3 scripts/sync_geoip_qx.py "${ARGS[@]}"
+
+      - name: Commit and push updated rules
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          TARGET_FILES=(
+            quantumultx/google.list
+            quantumultx/facebook.list
+            quantumultx/telegram.list
+          )
+          if [ -z "$(git status --porcelain -- "${TARGET_FILES[@]}")" ]; then
+            echo "No geoip rule changes detected. Skipping commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "${TARGET_FILES[@]}"
+          DATE=$(TZ='Asia/Shanghai' date +'%Y-%m-%d %H:%M:%S')
+          CHANGED_COUNT=$(git diff --cached --name-only | wc -l | tr -d ' ')
+          git commit -m "chore(quantumultx): sync ${CHANGED_COUNT} geoip file(s) (${DATE})"
+          git push
