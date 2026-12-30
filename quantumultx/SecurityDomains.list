@@ -14,3 +14,4 @@ HOST-KEYWORD, recaptcha, Anthropic
 HOST-SUFFIX, auth0.com, Anthropic
 HOST-SUFFIX, okta.com, Anthropic
 HOST-SUFFIX, oktacdn.com, Anthropic
+HOST-SUFFIX,recaptcha.net, Anthropic
