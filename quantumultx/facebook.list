@@ -82,8 +82,7 @@ ip6-cidr,2620:0:1c00::/40,proxy
 ip6-cidr,2620:10d:c090::/44,proxy
 ip6-cidr,2a03:2880::/32,proxy
 ip6-cidr,2a03:2887:ff00::/48,proxy
-ip6-cidr,2a03:2887:ff05::/48,proxy
-ip6-cidr,2a03:2887:ff06::/47,proxy
+ip6-cidr,2a03:2887:ff04::/46,proxy
 ip6-cidr,2a03:2887:ff09::/48,proxy
 ip6-cidr,2a03:2887:ff0a::/48,proxy
 ip6-cidr,2a03:2887:ff1b::/48,proxy
